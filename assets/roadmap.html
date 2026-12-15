@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>不求人 · 我的翻唱制作路线</title>
+<style>
+:root{--ink:#183c36;--green:#186455;--paper:#f8f6ef;--line:#d8ded3;--rust:#a74226}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1190px;padding:24px 4% 32px;margin:auto}header,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:17px;border-bottom:1px solid var(--line)}.brand{font-size:17px;font-weight:750;letter-spacing:.07em}
+em{font:600 12px system-ui;letter-spacing:.1em;color:var(--rust);font-style:normal}h1,h2,p{margin:0}h1{font-size:clamp(29px,4.1vw,46px);letter-spacing:-.04em;line-height:1.18;margin:26px 0 8px}h2{font-size:24px;line-height:1.3;margin:9px 0 12px}
+small,.hint{color:#536d65;font-size:13px}button,textarea{font:inherit;color:inherit}button{border:1px solid var(--line);cursor:pointer;background:white;border-radius:11px;text-align:left}
+button:hover{border-color:#478671}button:focus-visible,textarea:focus-visible{outline:3px solid #d4823e;outline-offset:3px}
+#home{padding:7px 12px;color:#1b5949;background:#ebf0e7;font-weight:650;font-size:13px;flex-shrink:0}
+nav{margin:24px 0 20px;display:grid;grid-template-columns:repeat(8,1fr);gap:13px}
+nav button{min-width:0;padding:13px 10px 12px;position:relative;display:grid;gap:4px;justify-items:start;background:#fffef9}
+nav button:not(:last-child):after{content:"›";position:absolute;right:-12px;top:36%;color:#79968e;font-size:21px}
+nav b{font-size:15px}nav span{font-size:12px;color:#536d65}nav i{font:600 12px ui-monospace,monospace;letter-spacing:.05em;color:var(--green)}
+nav svg{margin:7px 0}nav [aria-current=step]{background:#ddede3;border-color:#46937a}
+nav [aria-pressed=true]{background:var(--ink);color:white}nav [aria-pressed=true] i,nav [aria-pressed=true] span{color:#c9e0d5}
+nav button:nth-child(5),nav button:nth-child(6){box-shadow:inset 0 3px #d07844}
+section{display:grid;grid-template-columns:1.17fr 1fr;background:#fffefa;border:1px solid var(--line);border-radius:19px;overflow:hidden}
+article,aside{padding:clamp(18px,2.8vw,32px);min-width:0}aside{background:#eef2e9;border-left:1px solid var(--line)}
+#body{max-width:46em;white-space:pre-line;overflow-wrap:anywhere}article p{line-height:1.85}
+#choice{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 0}#choice button{padding:7px 11px;font-size:14px}#choice [aria-pressed=true]{background:#e3f1e7;border-color:#277761}
+textarea{display:block;width:100%;min-height:85px;border:1px solid #b2c7bc;border-radius:11px;padding:12px;resize:vertical;margin:15px 0 12px;background:#fffefa}
+#copy{background:var(--green);color:#fff;border:0;padding:10px 15px;font-weight:600;white-space:nowrap}#note{font-size:13px;color:#49655c}
+#media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+figure{margin:0;padding:12px;background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}figcaption{margin-bottom:7px;font-weight:650}
+img,video,audio{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:8px}a{color:var(--green);font-weight:700}#link{display:block;margin-top:12px}
+footer{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:18px;font-size:13px;color:#50675f}footer strong{color:var(--rust)}
+@media(max-width:960px){nav{grid-template-columns:repeat(4,1fr)}nav button:nth-child(4):after{display:none}}
+@media(max-width:680px){main{padding:15px 4%}.brand{font-size:14px;gap:6px}.brand svg{width:20px}#home{font-size:12px;padding:6px 9px}nav{gap:9px;margin:17px 0}nav button{padding:10px 5px;justify-items:center}nav svg{width:22px;height:22px;margin:2px 0}nav button:not(:last-child):after{right:-9px;font-size:16px}nav b{font-size:13px}nav span{display:none}section{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line)}h2{font-size:20px}header{gap:4px}.row{flex-wrap:wrap}#note{font-size:12px}#media{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#186455"/><path stroke="#fff5d6" stroke-width="2.5" stroke-linecap="round" d="M6 14v3m4-7v10m5-15v20m5-16v12m4-8v4"/></svg>不求人 · 翻唱导演</div><button id="home">回到当前步骤</button></header>
+<h1 id="title">从一个想法，到第一支翻唱。</h1>
+<p id="status">还没开工 · 先看路线，确认后再准备工具。</p>
+<nav id="map" aria-label="八步制作流程，可点开预览"></nav>
+<div id="media"></div>
+<section aria-live="polite"><article>
+<em id="badge"></em><h2 id="heading"></h2><p id="body"></p><a id="link" target="_blank" rel="noopener noreferrer"></a>
+<div id="choice"></div>
+</article><aside><em id="state"></em><h2 id="question"></h2>
+<label for="say" class="hint" id="label">选一个建议或用自己的话改写</label>
+<textarea id="say" placeholder="可以写下你的想法，也可以先不决定"></textarea>
+<div class="row"><button id="copy">复制回复</button><span id="note" role="status">粘贴回对话才会发送</span></div></aside></section>
+<footer><strong>第 5 步看画布 · 第 6 步才试拍</strong><span>橙色标记提醒你先审后拍。浏览和复制都不会安装软件、上传素材或花积分。</span></footer>
+<noscript>工具 → 形象 → 声音 → 分镜 → 画布审核 → 试片 → 续拍 → 后期。请在聊天中确认是否开工。</noscript>
+</main>
+<script id="project" type="application/json">{}</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('project').textContent), current=data.stage||0;
+const paths=[
+'M3 4h18v12H3z M8 20h8m-4-4v4M7 8l3 2-3 2m6 0h4',
+'M4 21a8 8 0 0 1 16 0 M17 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+'M9 10V6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0v-1M5 10a7 7 0 0 0 14 0m-7 7v4m-3 0h6',
+'M8 17V6l12-3v13M8 10l12-3M8 17a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0M20 16a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0',
+'M2 4h7v6H2zM15 14h7v6h-7zM9 7h9v7M18 10l-2 2m2-2 2 2',
+'M3 4h18v16H3zM10 8l6 4-6 4z',
+'M2 7h13v12H2zM15 11l7-3v10l-7-3zM3 3h10',
+'M4 3h16v18H4zM8 7h8m-8 4h5m-4 4 2 2 4-4'];
+const start=['先看整条路线','你来选效果，我来负责技术和预算','从零开始也可以。我会先检查工具，带你选脸和声音，再把分镜搭到 RunningHub 画布上。你看过每一步的实际内容和费用后，再决定要不要继续。','按这条路线准备工具，可以吗？',['可以，先检查缺什么','我想先改一下流程','先只做文字方案']];
+const steps=[start,
+['准备工具','账号与剪辑','协助你注册或登录 RunningHub，检查 CLI 和 MCP。剪辑工具必须能由智能体调用，缺少时先问再装，用一秒钟本地样片验证。','希望我怎么准备工具？',['先列出缺少的工具','优先复用已有工具','只做本地方案']],
+['选定形象','三版选图','先说一句你希望观众记住什么。确认方案和费用后再出 A、B、C 三张图，你可以选一张、混搭或换方向。','你心里的主角是什么样？',['我有参考图','我想自己描述','给我三个创意']],
+['定制声音','试听与克隆','原创音色、自录原声或经授权的克隆。先用同一句试唱，让你听清音色。对白和唱歌可以用不同的声音。','想从哪种声音开始？',['原创音色','保留自录','了解授权克隆']],
+['选歌分镜','表演与镜头','选一段完整乐句，设计开场、演唱、结尾。可以改画幅、动作、镜头、字幕语言和伴奏。','这条视频想唱什么？',['我有指定歌曲','根据角色推荐','我有一段录音']],
+['审工作流','只看不跑','你会看到实际画布链接、分组和连线、可改的参数、哪些素材还没接好、只运行一项要花多少。看过后再决定，搭好时先停。','最想先检查什么？',['看真实工作流','看各项费用','修改分镜']],
+['口型试片','确认再拍','先审当前版本和报价，明确同意才试一小段。看脸、口型和动作是否自然。试片通过后再决定下一步。','预览时最想看哪里？',['口型和发音','表情和动作','角色一致性']],
+['连续拍摄','逐段验收','尽量一次拍完。必须分段时，取实际剪入的最后一帧接到下一镜。更新画布和费用后，逐段确认。','希望如何衔接？',['尽量一镜到底','按换气点分段','复用已有片段']],
+['剪辑交付','字幕与成片','检查接点、肤色和伴奏。确认剪辑后再做字幕和清晰度提升。人物和声音分开归档，方便下一集使用。','成片想保留哪些版本？',['带字幕成片','另存无字母版','保留可编辑工程']]];
+const buttons=[],drafts={};
+function draw(k){
+ const real=k===current,s=steps[k],d=real?data:{};
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n+1===k)));
+ $('badge').textContent=k?(real?'当前步骤':'仅预览')+'   /   0'+k+'   '+s[0]:'开工前   /   制作路线';
+ $('heading').textContent=d.heading||s[1];$('body').textContent=d.body||s[2];
+ $('state').textContent=real?(d.cost||'未提交生成任务'):'流程说明 · 不会切换项目进度';
+ $('question').textContent=d.question||s[3];
+ $('link').removeAttribute('href');$('link').textContent='';
+ if(d.canvas){$('link').href=d.canvas;$('link').textContent='打开已核对的真实画布 ↗'}
+ $('media').replaceChildren();$('choice').replaceChildren();
+ for(const m of d.media||[]){
+  const f=document.createElement('figure'),cap=document.createElement('figcaption'),el=document.createElement(m.kind);
+  cap.textContent=m.title;f.append(cap);if(m.kind==='img'){el.alt=m.title}else{el.controls=true;el.preload='metadata'}
+  el.src=m.src;el.onerror=()=>{cap.textContent=m.title+' · 文件无法加载，请核对原件'};f.append(el);$('media').append(f)
+ }
+ const box=$('say');box.value=drafts[k]||'';box.oninput=()=>{drafts[k]=box.value;$('choice').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'))};
+ for(const a of (d.choices||s[4])){
+  const b=document.createElement('button');b.textContent=a;b.onclick=()=>{box.value=a;box.oninput();b.setAttribute('aria-pressed','true');box.focus()};$('choice').append(b)
+ }
+ $('note').textContent=real?'粘贴回对话才会发送':'仅预览，可记录偏好';
+ $('copy').textContent=real?'复制回复':'复制偏好';
+ $('copy').onclick=async()=>{
+  if(!box.value.trim()){box.focus();$('note').textContent='先选择或写下你的想法';return}
+  const text=real?box.value:'关于第 '+k+' 步的偏好（仅记录） · '+box.value;
+  try{await navigator.clipboard.writeText(text);$('note').textContent='已复制，请粘贴到对话'}catch(e){box.select();$('note').textContent='已选中，请手动复制'}
+ }
+}
+if(data.title)$('title').textContent=data.title;
+if(data.status)$('status').textContent=data.status;
+for(let i=1;i<=8;i++){
+ const b=document.createElement('button');b.innerHTML='<i>0'+i+'</i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[i-1]+'"/></svg><b>'+steps[i][0]+'</b><span>'+steps[i][1]+'</span>';
+ if(i===current)b.setAttribute('aria-current','step');b.onclick=()=>draw(i);buttons.push(b);$('map').append(b)
+}
+$('home').textContent=current?'回到第 '+current+' 步':'回到开工确认';
+$('home').onclick=()=>draw(current);draw(current);
+</script></body></html>

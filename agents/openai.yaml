@@ -1,4 +1,4 @@
 interface:
   display_name: "不求人 · 人物 IP 与翻唱导演"
-  short_description: "先看翻唱制作流程与画布，按需接入工具，再一步步完成角色和视频"
-  default_prompt: "请用 $buqiuren-cover 先介绍制作流程、分析可用工具并展示画布示意，让我选接入方式，再一次问一个问题带我完成第一条翻唱。"
+  short_description: "从零准备工具，选角色与歌声，看过真实工作流再决定是否拍摄"
+  default_prompt: "请用 $buqiuren-cover 带我从零制作翻唱。先只给我看流程图，等我确认开工，每次只问一个问题。"
