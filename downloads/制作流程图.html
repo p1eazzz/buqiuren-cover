@@ -30,12 +30,20 @@ img,video,audio{display:block;width:100%;max-height:320px;object-fit:contain;bor
 footer{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:18px;font-size:13px;color:#50675f}footer strong{color:var(--rust)}
 @media(max-width:960px){nav{grid-template-columns:repeat(4,1fr)}nav button:nth-child(4):after{display:none}}
 @media(max-width:680px){main{padding:15px 4%}.brand{font-size:14px;gap:6px}.brand svg{width:20px}#home{font-size:12px;padding:6px 9px}nav{gap:9px;margin:17px 0}nav button{padding:10px 5px;justify-items:center}nav svg{width:22px;height:22px;margin:2px 0}nav button:not(:last-child):after{right:-9px;font-size:16px}nav b{font-size:13px}nav span{display:none}section{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line)}h2{font-size:20px}header{gap:4px}.row{flex-wrap:wrap}#note{font-size:12px}#media{grid-template-columns:1fr}}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 20px;padding:14px 18px;background:#e9eee5;border-radius:14px;font-size:13px;color:#425f56}.tools b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}.tools details{grid-column:1/-1;border-top:1px solid #cbd6ca;padding-top:9px}.tools summary{cursor:pointer;font-weight:650;color:#805036}.tools p{padding-top:7px}.tools[hidden]{display:none}@media(max-width:800px){.tools{grid-template-columns:1fr 1fr;gap:10px;padding:12px}}@media(max-width:410px){.tools{font-size:12px}.tools b{font-size:13px}}
 </style></head>
 <body><main>
 <header><div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#186455"/><path stroke="#fff5d6" stroke-width="2.5" stroke-linecap="round" d="M6 14v3m4-7v10m5-15v20m5-16v12m4-8v4"/></svg>不求人 · 翻唱导演</div><button id="home">回到当前步骤</button></header>
 <h1 id="title">从一个想法，到第一支翻唱。</h1>
-<p id="status">还没开工 · 先看路线，确认后再准备工具。</p>
+<p id="status">先看流程和工具，选好起点后我来准备。能在本机做的就留在本机。</p>
 <nav id="map" aria-label="八步制作流程，可点开预览"></nav>
+<div class="tools" id="tools">
+<div><b>人物与分镜</b>当前对话、原图。需要补图时优先用本地模型或 ComfyUI。</div>
+<div><b>声音与拍摄</b>自录或本地演唱工具，手机实拍或本地视频模型。</div>
+<div><b>本地剪辑</b>已有剪辑软件，缺少时补 FFmpeg 和 FFprobe。修接缝再查 OpenCV。</div>
+<div><b>按需使用云端</b>RunningHub 需账号。用 CLI 或 MCP 搭画布，核价后等你确认。</div>
+<details><summary>需要 RunningHub 时，怎么注册和接入？</summary><p>确认需要后，我会带你打开 <a href="https://www.runninghub.cn/" target="_blank" rel="noopener noreferrer">RunningHub 官网 ↗</a>。没有账号先注册，已有账号直接登录。验证码和授权只在官网完成。回来告诉我“已登录”，我再帮你检查连接。登录不会自动开始生成。</p></details>
+</div>
 <div id="media"></div>
 <section aria-live="polite"><article>
 <em id="badge"></em><h2 id="heading"></h2><p id="body"></p><a id="link" target="_blank" rel="noopener noreferrer"></a>
@@ -44,14 +52,14 @@ footer{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:18px
 <label for="say" class="hint" id="label">选一个建议或用自己的话改写</label>
 <textarea id="say" placeholder="可以写下你的想法，也可以先不决定"></textarea>
 <div class="row"><button id="copy">复制回复</button><span id="note" role="status">粘贴回对话才会发送</span></div></aside></section>
-<footer><strong>第 5 步看画布 · 第 6 步才试拍</strong><span>橙色标记提醒你先审后拍。浏览和复制都不会安装软件、上传素材或花积分。</span></footer>
-<noscript>工具 → 形象 → 声音 → 分镜 → 画布审核 → 试片 → 续拍 → 后期。请在聊天中确认是否开工。</noscript>
+<footer><strong>先看工作流 · 经你同意再试拍</strong><span>橙色标记提醒你先审后拍。浏览和复制都不会安装软件、上传素材或花积分。</span></footer>
+<noscript>素材 → 形象 → 声音 → 分镜 → 画布审核 → 试片 → 续拍 → 后期。请在聊天中告诉我你已有的素材。</noscript>
 </main>
 <script id="project" type="application/json">{}</script>
 <script>
 const $=id=>document.getElementById(id), data=JSON.parse($('project').textContent), current=data.stage||0;
 const paths=[
-'M3 4h18v12H3z M8 20h8m-4-4v4M7 8l3 2-3 2m6 0h4',
+'M2 6h8l2 2h10v12H2z M2 10h20',
 'M4 21a8 8 0 0 1 16 0 M17 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
 'M9 10V6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0v-1M5 10a7 7 0 0 0 14 0m-7 7v4m-3 0h6',
 'M8 17V6l12-3v13M8 10l12-3M8 17a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0M20 16a3 2.5 0 1 1-6 0 3 2.5 0 0 1 6 0',
@@ -59,21 +67,22 @@ const paths=[
 'M3 4h18v16H3zM10 8l6 4-6 4z',
 'M2 7h13v12H2zM15 11l7-3v10l-7-3zM3 3h10',
 'M4 3h16v18H4zM8 7h8m-8 4h5m-4 4 2 2 4-4'];
-const start=['先看整条路线','你来选效果，我来负责技术和预算','从零开始也可以。我会先检查工具，带你选脸和声音，再把分镜搭到 RunningHub 画布上。你看过每一步的实际内容和费用后，再决定要不要继续。','按这条路线准备工具，可以吗？',['可以，先检查缺什么','我想先改一下流程','先只做文字方案']];
+const start=['先看整条路线','先确定起点，再准备工具','不用先装齐所有软件。你选好起点，我会检查这一步需要什么。缺少工具时，先说明用途，经你同意再安装和测试。','按这条路线，想从哪里开始？',['A · 从零开始','B · 有角色图','C · 有歌或录音','D · 已有视频']];
 const steps=[start,
-['准备工具','账号与剪辑','协助你注册或登录 RunningHub，检查 CLI 和 MCP。剪辑工具必须能由智能体调用，缺少时先问再装，用一秒钟本地样片验证。','希望我怎么准备工具？',['先列出缺少的工具','优先复用已有工具','只做本地方案']],
-['选定形象','三版选图','先说一句你希望观众记住什么。确认方案和费用后再出 A、B、C 三张图，你可以选一张、混搭或换方向。','你心里的主角是什么样？',['我有参考图','我想自己描述','给我三个创意']],
+['已有素材','按需准备','看图、听歌或检查已有片段。按你的选择核对工具，缺什么才补什么。有片段要剪就直接准备剪辑工具。','这次想先从哪里接着做？',['先定一个人物','先听选段','直接检查接缝']],
+['选定形象','三版选图','先说一句你希望观众记住什么。有合适的图就沿用。需要时先看 A、B、C 三个方向，确认后按预算出图。你可以选一张、混搭或换方向。','你心里的主角是什么样？',['我有参考图','我想自己描述','给我三个创意']],
 ['定制声音','试听与克隆','原创音色、自录原声或经授权的克隆。先用同一句试唱，让你听清音色。对白和唱歌可以用不同的声音。','想从哪种声音开始？',['原创音色','保留自录','了解授权克隆']],
 ['选歌分镜','表演与镜头','选一段完整乐句，设计开场、演唱、结尾。可以改画幅、动作、镜头、字幕语言和伴奏。','这条视频想唱什么？',['我有指定歌曲','根据角色推荐','我有一段录音']],
-['审工作流','只看不跑','你会看到实际画布链接、分组和连线、可改的参数、哪些素材还没接好、只运行一项要花多少。看过后再决定，搭好时先停。','最想先检查什么？',['看真实工作流','看各项费用','修改分镜']],
+['审工作流','只看不跑','先看本地工作流或执行单。确实需要 RunningHub 时再接入，搭好真实画布给你看。确认参数、引用和报价后等你决定，试片也不会自动开始。','最想先检查什么？',['查看工作流','看各项费用','修改分镜']],
 ['口型试片','确认再拍','先审当前版本和报价，明确同意才试一小段。看脸、口型和动作是否自然。试片通过后再决定下一步。','预览时最想看哪里？',['口型和发音','表情和动作','角色一致性']],
-['连续拍摄','逐段验收','尽量一次拍完。必须分段时，取实际剪入的最后一帧接到下一镜。更新画布和费用后，逐段确认。','希望如何衔接？',['尽量一镜到底','按换气点分段','复用已有片段']],
-['剪辑交付','字幕与成片','检查接点、肤色和伴奏。确认剪辑后再做字幕和清晰度提升。人物和声音分开归档，方便下一集使用。','成片想保留哪些版本？',['带字幕成片','另存无字母版','保留可编辑工程']]];
+['连续拍摄','逐段验收','尽量一次拍完。必须分段时，取实际剪入的最后一帧接到下一镜。更新工作流和费用后，逐段确认。','希望如何衔接？',['尽量一镜到底','按换气点分段','复用已有片段']],
+['剪辑交付','字幕与成片','本地检查接点、肤色和伴奏。遇到抽帧先找原因，必要时只平滑接点。确认剪辑后再做字幕和清晰度提升。人物和声音分开归档，方便下一集使用。','成片想保留哪些版本？',['带字幕成片','另存无字母版','保留可编辑工程']]];
 const buttons=[],drafts={};
 function draw(k){
+ $('tools').hidden=current>0;
  const real=k===current,s=steps[k],d=real?data:{};
  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n+1===k)));
- $('badge').textContent=k?(real?'当前步骤':'仅预览')+'   /   0'+k+'   '+s[0]:'开工前   /   制作路线';
+ $('badge').textContent=k?(real?'当前步骤':'仅预览')+'   /   0'+k+'   '+s[0]:'从这里开始   /   制作路线';
  $('heading').textContent=d.heading||s[1];$('body').textContent=d.body||s[2];
  $('state').textContent=real?(d.cost||'未提交生成任务'):'流程说明 · 不会切换项目进度';
  $('question').textContent=d.question||s[3];
@@ -103,6 +112,6 @@ for(let i=1;i<=8;i++){
  const b=document.createElement('button');b.innerHTML='<i>0'+i+'</i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[i-1]+'"/></svg><b>'+steps[i][0]+'</b><span>'+steps[i][1]+'</span>';
  if(i===current)b.setAttribute('aria-current','step');b.onclick=()=>draw(i);buttons.push(b);$('map').append(b)
 }
-$('home').textContent=current?'回到第 '+current+' 步':'回到开工确认';
+$('home').textContent=current?'回到第 '+current+' 步':'回到起点';
 $('home').onclick=()=>draw(current);draw(current);
 </script></body></html>
