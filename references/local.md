@@ -1,6 +1,6 @@
 # 本地工具用法
 
-给能访问文件的智能体使用。第一次见面不要求用户装软件或跑命令。脚本用 Python 3.9+ 标准库。init、status、plan、subs 无需媒体工具。其他命令还需 ffmpeg 和 ffprobe，可以放在 PATH，或由当前进程设置 FFMPEG、FFPROBE 指向可信的程序。join 需要 libx264 和 AAC 编码能力。只处理项目内可信的本地素材。
+给能访问文件的智能体使用。首轮只展示。获得开工许可后智能体要主动完成剪辑实测，缺项申请安装。脚本用 Python 3.9+ 标准库。init、status、plan、subs 无需媒体工具。其他命令还需 ffmpeg 和 ffprobe，可以放在 PATH，或由当前进程设置 FFMPEG、FFPROBE 指向可信的程序。join 需要 libx264 和 AAC 编码能力。只处理项目内可信的本地素材。
 
 以下命令中以实际 Python、技能和用户工作区的路径替换示例。项目必须在技能目录之外。若当前环境不能运行，按项目记录模板手工交付。
 

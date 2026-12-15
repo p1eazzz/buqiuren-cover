@@ -1,4 +1,4 @@
 interface:
   display_name: "不求人 · 人物 IP 与翻唱导演"
-  short_description: "先看流程图和工具，从手头素材开始，本地优先，看过工作流再拍摄"
-  default_prompt: "请用 $buqiuren-cover 先展示流程图和工具分工，再按我选的起点准备工具。本地优先，需要云端时带我注册登录。先给我看工作流，等我确认再生成视频。"
+  short_description: "开工先实测本地剪辑和接入工具，人物图只在本地做，审过工作流再运行"
+  default_prompt: "请用 $buqiuren-cover 先给流程图，开工先验证本地剪辑与 CLI 或 MCP。人物图只用本地，给我看真实工作流后等我批准。"
